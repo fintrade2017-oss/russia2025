@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рождественский сюрприз</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Dancing+Script:wght@700&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS DE LA PANTALLA DE BLOQUEO --- */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .lock-screen h2 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .lock-screen p {
+            font-size: 1.1em;
+            color: #ccc;
+        }
+
+        .secret-star {
+            position: absolute;
+            top: 25%;
+            right: 20%;
+            font-size: 3em;
+            color: #FFD700;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            user-select: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* --- ESTILOS DE LA FELICITACIÓN --- */
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            color: #f0f0f0;
+            line-height: 1.6;
+            background-image: url('image/fondo_navidad.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            text-align: center;
+            color: #FFD700;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* --- NUEVOS ESTILOS PARA EL VIDEO --- */
+        .video-container {
+            text-align: center;
+            margin-bottom: 40px; /* Espacio debajo del video */
+        }
+
+        .christmas-video {
+            width: 100%;
+            max-width: 600px; /* Ancho máximo para no desproporcionar */
+            height: auto; /* Mantiene la relación de aspecto */
+            border-radius: 15px; /* Bordes redondeados como el resto */
+            box-shadow: 0 0 15px rgba(0,0,0,0.4); /* Sombra para dar profundidad */
+        }
+
+        .greeting-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid #c41e3a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .greeting-box:hover {
+            transform: scale(1.02);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .lang-label {
+            display: inline-block;
+            background-color: #c41e3a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .greeting-text {
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa 1: La Pantalla de Bloqueo Interactiva -->
+    <div id="lockScreen" class="lock-screen">
+        <h2>Вас ждёт сюрприз......</h2>
+        <p>Но сначала найдите самую яркую звезду..</p>
+        <span class="secret-star" onclick="revealMessage()">✨</span>
+    </div>
+
+    <!-- Capa 2: Tu Felicitación (oculta al principio) -->
+    <div class="container">
+        <h1 class="main-title">С Рождеством!</h1>
+
+        <!-- NUEVO BLOQUE: El Reproductor de Video -->
+        <div class="video-container">
+            <!-- IMPORTANTE: Revisa que la ruta 'videos/rus.mp4' sea correcta -->
+            <video class="christmas-video" controls autoplay muted loop playsinline>
+                <source src="videos/rus.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+
+        <div class="greeting-box">
+            <span class="lang-label">Русский</span>
+            <p class="greeting-text" lang="ru">
+                Пусть магия и радость Рождества наполнят ваш дом и ваше сердце. Желаем вам и вашей семье сезона, полного мира, любви и счастья. С Рождеством!
+            </p>
+        </div>
+
+        <div class="greeting-box">
+            <span class="lang-label">Español</span>
+            <p class="greeting-text" lang="es">
+                Que la magia y la alegría de la Navidad llenen tu hogar y tu corazón. Deseamos a ti y a tu familia una temporada llena de paz, amor y felicidad. ¡Felices Fiestas!
+            </p>
+        </div>
+
+        <div class="greeting-box">
+            <span class="lang-label">English</span>
+            <p class="greeting-text" lang="en">
+                May the magic and joy of Christmas fill your home and your heart. We wish you and your family a season full of peace, love, and happiness. Merry Christmas!
+            </p>
+        </div>
+
+        <div class="greeting-box">
+            <span class="lang-label">中文</span>
+            <p class="greeting-text" lang="zh">
+                愿圣诞的魔力与欢乐充满您的家庭与心灵。我们祝愿您和您的家人度过一个充满和平、爱与幸福的佳节。圣诞快乐！
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            var lockScreen = document.getElementById('lockScreen');
+            lockScreen.style.opacity = '0';
+            setTimeout(function(){
+                lockScreen.style.display = 'none';
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>

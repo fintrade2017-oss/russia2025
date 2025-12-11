@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Sorpresa Navideña</title>
+    <style>
+        /* Estilos generales */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #0a3d0a; /* Un verde oscuro festivo */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal de la valla */
+        .valla-container {
+            background: linear-gradient(45deg, #8B0000, #2E8B57); /* Rojo y verde oscuro */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 5px solid gold;
+            max-width: 90%;
+        }
+
+        /* Título principal */
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Animación de brillo para el título */
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px gold; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4d4d, 0 0 40px #ff4d4d; }
+        }
+
+        /* Contenedor del código QR */
+        .qr-container {
+            margin-top: 20px;
+        }
+
+        /* Estilo para la imagen del QR */
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Texto de instrucción */
+        .instruccion {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #FFD700; /* Color dorado */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="valla-container">
+        <h1>Вас ждёт рождественский сюрприз....</h1>
+        <div class="qr-container">
+            <!-- IMPORTANTE: Reemplaza 'codigo_qr.png' con el nombre de tu archivo de imagen QR -->
+            <img src="image/codigo_qr.png" alt="Código QR con felicitación navideña" class="qr-code">
+            <p class="instruccion">Отсканируйте код с помощью мобильного телефона.</p>
+        </div>
+    </div>
+
+</body>
+</html>
